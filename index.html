@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Новогодний Вишлист для двоих 🎄</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #070d19;
+    --bg-card: rgba(16, 28, 48, 0.85);
+    --bg-card-hover: rgba(24, 42, 72, 0.95);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f3f6fc;
+    --text-muted: #94a3b8;
+    --accent-gold: #fbbf24;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --accent-pink: #f472b6;
+    --accent-blue: #38bdf8;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at top, #13294b 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 96px;
+    overflow-x: hidden;
+  }
+
+  /* Гирлянда сверху */
+  .garland {
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 10px 2px;
+    pointer-events: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(to bottom, rgba(7, 13, 25, 0.95), rgba(7, 13, 25, 0));
+  }
+  .bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50%;
+    animation: glow 1.8s infinite alternate;
+  }
+  .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 10px #ffd166; animation-delay: 0.4s; }
+  .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 10px #06d6a0; animation-delay: 0.8s; }
+  .bulb:nth-child(4n+4) { background: #4ea8de; box-shadow: 0 0 10px #4ea8de; animation-delay: 1.2s; }
+
+  @keyframes glow {
+    from { opacity: 0.45; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1.1); }
+  }
+
+  /* Снежинки */
+  .snowflake {
+    position: fixed;
+    top: -20px;
+    color: rgba(255, 255, 255, 0.65);
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    position: relative;
+    z-index: 5;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fde68a, #ffffff, #fbcfe8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.3px;
+  }
+  header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Карточка комнаты пары */
+  .room-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(12px);
+    flex-wrap: wrap;
+  }
+  .room-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .room-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--accent-gold);
+    background: rgba(251, 191, 36, 0.14);
+    padding: 3px 8px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+  }
+  .room-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-chip {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-chip:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .btn-chip.gold {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+  }
+
+  /* Вкладки для двоих */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab.active[data-tab="her"] {
+    background: rgba(244, 114, 182, 0.18);
+    border-color: var(--accent-pink);
+    color: #fbcfe8;
+  }
+  .tab.active[data-tab="him"] {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--accent-blue);
+    color: #bae6fd;
+  }
+  .tab.active[data-tab="all"] {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: var(--accent-gold);
+    color: #fde68a;
+  }
+
+  /* Статистика и прогресс */
+  .stats-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .stats-row strong {
+    color: var(--text);
+  }
+  .progress-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-gold));
+    transition: width 0.35s ease;
+  }
+
+  /* Поиск и фильтры */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .search-input {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent-gold);
+  }
+
+  /* Карточки подарков */
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    transition: 0.2s;
+    position: relative;
+  }
+  .card:hover {
+    background: var(--bg-card-hover);
+  }
+  .card.gifted {
+    border-color: rgba(16, 185, 129, 0.45);
+    opacity: 0.85;
+  }
+  .card-img {
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .card-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    white-space: nowrap;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+  }
+  .badge.her { background: rgba(244, 114, 182, 0.2); color: #fbcfe8; }
+  .badge.him { background: rgba(56, 189, 248, 0.2); color: #bae6fd; }
+  .badge.gifted { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+
+  .card-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 7px;
+    line-height: 1.35;
+  }
+
+  .links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .shop-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 5px 9px;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 8px;
+  }
+  .btn-gift {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #a7f3d0;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-gift.active {
+    background: var(--accent-green);
+    color: #052e16;
+  }
+  .card-ops {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-icon {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Нижняя плавающая панель */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10, 19, 36, 0.92);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+  }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Модальные окна */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #0f1d35;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 18px;
+  }
+  .modal h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .form-control {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .form-control:focus {
+    border-color: var(--accent-gold);
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .link-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .modal-footer {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+
+  .toast {
+    position: fixed;
+    top: 44px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #10b981;
+    color: #052e16;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 200;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="garland" id="garland"></div>
+<div class="toast" id="toast">Скопировано!</div>
+
+<div class="container">
+  <header>
+    <h1>🎄 Новогодний Вишлист для двоих</h1>
+    <p>Общие мечты, ссылки из магазинов и подарки под ёлку</p>
+  </header>
+
+  <div class="room-bar">
+    <div class="room-info">
+      <span>Код пары:</span>
+      <span class="room-code" id="roomCodeDisplay">------</span>
+    </div>
+    <div class="room-actions">
+      <button class="btn-chip gold" id="copyCodeBtn">📋 Код</button>
+      <button class="btn-chip" id="invitePartnerBtn">💌 Пригласить</button>
+      <button class="btn-chip" id="enterCodeBtn">🔑 Ввести код</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="her" id="tabHer">🎀 Для неё</button>
+    <button class="tab" data-tab="him" id="tabHim">🎩 Для него</button>
+    <button class="tab" data-tab="all" id="tabAll">✨ Общий</button>
+  </div>
+
+  <div class="stats-box">
+    <div class="stats-row">
+      <span>Желаний: <strong id="statCount">0</strong></span>
+      <span>Сумма: <strong id="statSum">0 ₽</strong></span>
+      <span>Под ёлкой: <strong id="statGifted">0</strong></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск подарка или магазина...">
+    <button class="btn-secondary" id="shareTextBtn" title="Скопировать список">📤</button>
+  </div>
+
+  <div class="grid" id="wishlistGrid"></div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="btn-primary" id="openAddModalBtn">+ Добавить желание</button>
+  </div>
+</div>
+
+<!-- Модалка добавления / редактирования -->
+<div class="modal-backdrop" id="itemModal">
+  <div class="modal">
+    <h2 id="modalTitle">Новое желание 🎁</h2>
+    <input type="hidden" id="editId">
+
+    <div class="row-2">
+      <div class="form-group">
+        <label>Кому подарок</label>
+        <select class="form-control" id="itemOwner">
+          <option value="her">🎀 Для неё</option>
+          <option value="him">🎩 Для него</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Приоритет</label>
+        <select class="form-control" id="itemPriority">
+          <option value="🔥 Очень хочу">🔥 Очень хочу</option>
+          <option value="✨ Мечта">✨ Мечта</option>
+          <option value="🎁 Приятная мелочь">🎁 Приятная мелочь</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Название подарка</label>
+      <input type="text" class="form-control" id="itemTitle" placeholder="Например: Худи, парфюм, наушники...">
+    </div>
+
+    <div class="form-group">
+      <label>Примерная цена (₽)</label>
+      <input type="number" class="form-control" id="itemPrice" placeholder="3500" min="0">
+    </div>
+
+    <div class="form-group">
+      <label>Фото (загрузить файл или вставить ссылку)</label>
+      <input type="file" class="form-control" id="itemImageFile" accept="image/*" style="margin-bottom:6px;">
+      <input type="url" class="form-control" id="itemImageUrl" placeholder="https://... (ссылка на картинку)">
+    </div>
+
+    <div class="form-group">
+      <label>Ссылки на магазины (WB, Ozon, Яндекс Маркет и др.)</label>
+      <div id="linksContainer"></div>
+      <button type="button" class="btn-chip" id="addLinkFieldBtn" style="margin-top:4px;">+ Ещё ссылка</button>
+    </div>
+
+    <div class="form-group">
+      <label>Заметка (размер, цвет, артикул)</label>
+      <textarea class="form-control" id="itemNote" rows="2" placeholder="Размер L, чёрный цвет..."></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="closeItemModalBtn" style="flex:1;">Отмена</button>
+      <button type="button" class="btn-primary" id="saveItemBtn" style="flex:2;">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка ввода кода комнаты -->
+<div class="modal-backdrop" id="codeModal">
+  <div class="modal">
+    <h2>🔑 Войти в комнату пары</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+      Введите 6-значный код комнаты второго партнёра, чтобы синхронизировать списки.
+    </p>
+    <div class="form-group">
+      <input type="text" class="form-control" id="inputRoomCode" maxlength="6" placeholder="Например: A7X9K2" style="text-transform:uppercase;font-weight:800;letter-spacing:2px;">
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="closeCodeModalBtn" style="flex:1;">Отмена</button>
+      <button type="button" class="btn-primary" id="applyRoomCodeBtn" style="flex:1;">Подключиться</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    try {
+      tg.setHeaderColor('#070d19');
+      tg.setBackgroundColor('#070d19');
+    } catch (e) {}
+  }
+
+  // Гирлянда
+  const garlandEl = document.getElementById('garland');
+  for (let i = 0; i < 18; i++) {
+    const bulb = document.createElement('div');
+    bulb.className = 'bulb';
+    garlandEl.appendChild(bulb);
+  }
+
+  // Снежинки
+  const flakes = ['❄', '❅', '✦', '•'];
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = flakes[i % flakes.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (10 + Math.random() * 12) + 'px';
+    s.style.animationDuration = (7 + Math.random() * 9) + 's';
+    s.style.animationDelay = (-Math.random() * 10) + 's';
+    document.body.appendChild(s);
+  }
+
+  const STORAGE_ROOM_KEY = 'ny_couple_wishlist_room_v1';
+  const STORAGE_DATA_PREFIX = 'ny_couple_wishlist_items_';
+
+  function generateCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let res = '';
+    for (let i = 0; i < 6; i++) {
+      res += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return res;
+  }
+
+  function getInitialRoomCode() {
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+      const sp = String(tg.initDataUnsafe.start_param).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+      if (sp.length >= 4) return sp;
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+    const qRoom = (urlParams.get('room') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+    if (qRoom.length >= 4) return qRoom;
+
+    const saved = localStorage.getItem(STORAGE_ROOM_KEY);
+    if (saved) return saved;
+
+    const fresh = generateCode();
+    localStorage.setItem(STORAGE_ROOM_KEY, fresh);
+    return fresh;
+  }
+
+  let roomCode = getInitialRoomCode();
+  localStorage.setItem(STORAGE_ROOM_KEY, roomCode);
+  document.getElementById('roomCodeDisplay').textContent = roomCode;
+
+  function loadItems() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DATA_PREFIX + roomCode);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return [];
+  }
+
+  function saveItems(list) {
+    localStorage.setItem(STORAGE_DATA_PREFIX + roomCode, JSON.stringify(list));
+  }
+
+  let items = loadItems();
+  let currentTab = 'her';
+  let searchQuery = '';
+  let uploadedImageBase64 = '';
+
+  const toastEl = document.getElementById('toast');
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (tg && tg.HapticFeedback) {
+      try { tg.HapticFeedback.notificationOccurred('success'); } catch (e) {}
+    }
+    setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  function detectShopName(url) {
+    try {
+      const host = new URL(url).hostname.toLowerCase();
+      if (host.includes('wildberries') || host.includes('wb.ru')) return 'Wildberries';
+      if (host.includes('ozon')) return 'Ozon';
+      if (host.includes('market.yandex')) return 'Яндекс Маркет';
+      if (host.includes('goldapple')) return 'Золотое Яблоко';
+      if (host.includes('dns-shop')) return 'DNS';
+      if (host.includes('avito')) return 'Avito';
+      return host.replace(/^www\./, '');
+    } catch (e) {
+      return 'Ссылка';
+    }
+  }
+
+  function openExternalLink(url) {
+    if (!url) return;
+    const clean = url.startsWith('http') ? url : 'https://' + url;
+    if (tg && typeof tg.openLink === 'function') {
+      tg.openLink(clean);
+    } else {
+      window.open(clean, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  function render() {
+    const filtered = items.filter(item => {
+      const tabMatch = currentTab === 'all' || item.owner === currentTab;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return tabMatch;
+      const inTitle = (item.title || '').toLowerCase().includes(q);
+      const inNote = (item.note || '').toLowerCase().includes(q);
+      const inLinks = (item.links || []).some(l => l.toLowerCase().includes(q));
+      return tabMatch && (inTitle || inNote || inLinks);
+    });
+
+    const totalCount = filtered.length;
+    const totalSum = filtered.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+    const giftedCount = filtered.filter(it => it.gifted).length;
+    const pct = totalCount > 0 ? Math.round((giftedCount / totalCount) * 100) : 0;
+
+    document.getElementById('statCount').textContent = totalCount;
+    document.getElementById('statSum').textContent = totalSum.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('statGifted').textContent = giftedCount + ' / ' + totalCount;
+    document.getElementById('progressFill').style.width = pct + '%';
+
+    const grid = document.getElementById('wishlistGrid');
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:34px;margin-bottom:8px;">🎄</div>
+          <p>Пока здесь пусто. Нажми <strong>«+ Добавить желание»</strong>, чтобы добавить первый подарок!</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const imgHtml = item.image
+        ? `<img class="card-img" src="${item.image}" alt="" onerror="this.outerHTML='<div class=card-img>🎁</div>'">`
+        : `<div class="card-img">🎁</div>`;
+
+      const ownerBadge = item.owner === 'her'
+        ? `<span class="badge her">🎀 Для неё</span>`
+        : `<span class="badge him">🎩 Для него</span>`;
+
+      const linksHtml = (item.links || []).filter(Boolean).map(url => {
+        const name = detectShopName(url);
+        return `<button type="button" class="shop-link" data-url="${encodeURIComponent(url)}">🔗 ${name}</button>`;
+      }).join('');
+
+      return `
+        <div class="card ${item.gifted ? 'gifted' : ''}">
+          ${imgHtml}
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-title">${escapeHtml(item.title)}</div>
+              ${item.price ? `<div class="card-price">${Number(item.price).toLocaleString('ru-RU')} ₽</div>` : ''}
+            </div>
+            <div class="badges">
+              ${ownerBadge}
+              <span class="badge">${escapeHtml(item.priority || '🔥 Очень хочу')}</span>
+              ${item.gifted ? `<span class="badge gifted">✅ Под ёлкой</span>` : ''}
+            </div>
+            ${item.note ? `<div class="card-note">${escapeHtml(item.note)}</div>` : ''}
+            ${linksHtml ? `<div class="links-list">${linksHtml}</div>` : ''}
+            <div class="card-footer">
+              <button type="button" class="btn-gift ${item.gifted ? 'active' : ''}" data-toggle-gift="${item.id}">
+                ${item.gifted ? '🎄 Уже под ёлкой' : '🎁 Под ёлку'}
+              </button>
+              <div class="card-ops">
+                <button type="button" class="btn-icon" data-edit="${item.id}">✏️</button>
+                <button type="button" class="btn-icon" data-del="${item.id}">🗑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.shop-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openExternalLink(decodeURIComponent(btn.dataset.url));
+      });
+    });
+
+    grid.querySelectorAll('[data-toggle-gift]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.toggleGift;
+        const target = items.find(x => x.id === id);
+        if (target) {
+          target.gifted = !target.gifted;
+          saveItems(items);
+          render();
+          showToast(target.gifted ? 'Отмечено как подарок под ёлкой! 🎄' : 'Снята отметка подарка');
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.addEventListener('click', () => openEditModal(btn.dataset.edit));
+    });
+
+    grid.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        items = items.filter(x => x.id !== btn.dataset.del);
+        saveItems(items);
+        render();
+        showToast('Удалено');
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  // Вкладки
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentTab = tab.dataset.tab;
+      render();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    render();
+  });
+
+  // Модалка добавления/редактирования
+  const itemModal = document.getElementById('itemModal');
+  const linksContainer = document.getElementById('linksContainer');
+
+  function addLinkInput(value = '') {
+    const div = document.createElement('div');
+    div.className = 'link-row';
+    div.innerHTML = `
+      <input type="url" class="form-control link-val" placeholder="https://www.wildberries.ru/..." value="${escapeHtml(value)}">
+      <button type="button" class="btn-icon remove-link-btn">✕</button>
+    `;
+    div.querySelector('.remove-link-btn').addEventListener('click', () => div.remove());
+    linksContainer.appendChild(div);
+  }
+
+  document.getElementById('addLinkFieldBtn').addEventListener('click', () => addLinkInput(''));
+
+  document.getElementById('openAddModalBtn').addEventListener('click', () => {
+    document.getElementById('modalTitle').textContent = 'Новое желание 🎁';
+    document.getElementById('editId').value = '';
+    document.getElementById('itemOwner').value = currentTab === 'him' ? 'him' : 'her';
+    document.getElementById('itemPriority').value = '🔥 Очень хочу';
+    document.getElementById('itemTitle').value = '';
+    document.getElementById('itemPrice').value = '';
+    document.getElementById('itemImageFile').value = '';
+    document.getElementById('itemImageUrl').value = '';
+    document.getElementById('itemNote').value = '';
+    uploadedImageBase64 = '';
+    linksContainer.innerHTML = '';
+    addLinkInput('');
+    itemModal.classList.add('open');
+  });
+
+  function openEditModal(id) {
+    const it = items.find(x => x.id === id);
+    if (!it) return;
+    document.getElementById('modalTitle').textContent = 'Редактировать желание ✏️';
+    document.getElementById('editId').value = it.id;
+    document.getElementById('itemOwner').value = it.owner || 'her';
+    document.getElementById('itemPriority').value = it.priority || '🔥 Очень хочу';
+    document.getElementById('itemTitle').value = it.title || '';
+    document.getElementById('itemPrice').value = it.price || '';
+    document.getElementById('itemImageFile').value = '';
+    document.getElementById('itemImageUrl').value = (it.image && it.image.startsWith('http')) ? it.image : '';
+    document.getElementById('itemNote').value = it.note || '';
+    uploadedImageBase64 = (it.image && it.image.startsWith('data:')) ? it.image : '';
+    linksContainer.innerHTML = '';
+    if (it.links && it.links.length) {
+      it.links.forEach(u => addLinkInput(u));
+    } else {
+      addLinkInput('');
+    }
+    itemModal.classList.add('open');
+  }
+
+  document.getElementById('closeItemModalBtn').addEventListener('click', () => {
+    itemModal.classList.remove('open');
+  });
+
+  document.getElementById('itemImageFile').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxSide = 420;
+        let w = img.width, h = img.height;
+        if (w > h && w > maxSide) { h = Math.round(h * maxSide / w); w = maxSide; }
+        else if (h > maxSide) { w = Math.round(w * maxSide / h); h = maxSide; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.75);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('saveItemBtn').addEventListener('click', () => {
+    const title = document.getElementById('itemTitle').value.trim();
+    if (!title) {
+      showToast('Введите название подарка!');
+      return;
+    }
+    const editId = document.getElementById('editId').value;
+    const owner = document.getElementById('itemOwner').value;
+    const priority = document.getElementById('itemPriority').value;
+    const price = Number(document.getElementById('itemPrice').value) || 0;
+    const note = document.getElementById('itemNote').value.trim();
+    const imgUrl = document.getElementById('itemImageUrl').value.trim();
+    const links = Array.from(document.querySelectorAll('.link-val')).map(i => i.value.trim()).filter(Boolean);
+
+    let finalImage = uploadedImageBase64 || imgUrl || '';
+    if (!finalImage && editId) {
+      const prev = items.find(x => x.id === editId);
+      if (prev && prev.image) finalImage = prev.image;
+    }
+
+    if (editId) {
+      const idx = items.findIndex(x => x.id === editId);
+      if (idx !== -1) {
+        items[idx] = { ...items[idx], owner, priority, title, price, note, image: finalImage, links };
+      }
+    } else {
+      items.unshift({
+        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        owner, priority, title, price, note, image: finalImage, links, gifted: false
+      });
+    }
+
+    saveItems(items);
+    itemModal.classList.remove('open');
+    render();
+    showToast('Сохранено! 🎁');
+  });
+
+  // Код комнаты и приглашение
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast(label);
+  }
+
+  document.getElementById('copyCodeBtn').addEventListener('click', () => {
+    copyText(roomCode, 'Код ' + roomCode + ' скопирован!');
+  });
+
+  document.getElementById('invitePartnerBtn').addEventListener('click', () => {
+    const inviteText = `🎄 Привет! Заходи в наш новогодний вишлист для двоих.
+Код нашей комнаты: ${roomCode}`;
+    if (tg && typeof tg.switchInlineQuery === 'function') {
+      try {
+        tg.switchInlineQuery(inviteText, ['users', 'groups']);
+        return;
+      } catch (e) {}
+    }
+    copyText(inviteText, 'Приглашение с кодом ' + roomCode + ' скопировано!');
+  });
+
+  const codeModal = document.getElementById('codeModal');
+  document.getElementById('enterCodeBtn').addEventListener('click', () => {
+    document.getElementById('inputRoomCode').value = '';
+    codeModal.classList.add('open');
+  });
+  document.getElementById('closeCodeModalBtn').addEventListener('click', () => {
+    codeModal.classList.remove('open');
+  });
+  document.getElementById('applyRoomCodeBtn').addEventListener('click', () => {
+    const val = document.getElementById('inputRoomCode').value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+    if (val.length < 4) {
+      showToast('Введите код комнаты');
+      return;
+    }
+    roomCode = val;
+    localStorage.setItem(STORAGE_ROOM_KEY, roomCode);
+    document.getElementById('roomCodeDisplay').textContent = roomCode;
+    items = loadItems();
+    codeModal.classList.remove('open');
+    render();
+    showToast('Подключено к комнате ' + roomCode + '!');
+  });
+
+  document.getElementById('shareTextBtn').addEventListener('click', () => {
+    if (!items.length) {
+      showToast('Список пуст');
+      return;
+    }
+    const lines = ['🎄 Новогодний вишлист (' + roomCode + '):'];
+    items.forEach(it => {
+      const who = it.owner === 'her' ? '🎀 Для неё' : '🎩 Для него';
+      const status = it.gifted ? ' [✅ Под ёлкой]' : '';
+      const price = it.price ? ` — ${Number(it.price).toLocaleString('ru-RU')} ₽` : '';
+      lines.push(`• ${who}: ${it.title}${price}${status}`);
+      if (it.links && it.links[0]) lines.push(`  ${it.links[0]}`);
+    });
+    copyText(lines.join('
+'), 'Список скопирован для отправки!');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
